@@ -502,6 +502,22 @@
     min-height: 80px;
   }
 
+
+  /* 連絡方法（ラジオ） */
+  .radio-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .radio-pill { position: relative; flex: 1; min-width: 140px; }
+  .radio-pill input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
+  .radio-pill span {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px;
+    background: var(--green-mist); color: var(--text-mid); font-size: 14px;
+    transition: all 0.2s;
+  }
+  .radio-pill input:checked + span {
+    background: var(--green-deep); color: #fff; border-color: var(--green-deep);
+  }
+  .radio-pill input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+
   .form-submit {
     grid-column: 1 / -1;
     text-align: center;
@@ -849,45 +865,6 @@
     </div>
   </div>
 
-  <!-- MEET CTA -->
-  <div class="meet-section">
-    <div class="section-title">
-      <span class="en">Join</span>
-      <h2>予約後・当日は送られてくるメールのリンクから参加</h2>
-    </div>
-    <div class="meet-frame">
-      <div class="meet-logo-row">
-        <div class="meet-google">
-          <svg class="gmeet-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect width="48" height="48" rx="10" fill="#f1f3f4"/>
-            <path d="M28.5 24c0 2.485-2.015 4.5-4.5 4.5S19.5 26.485 19.5 24s2.015-4.5 4.5-4.5 4.5 2.015 4.5 4.5z" fill="#EA4335"/>
-            <path d="M34.5 17L29 21.5v5l5.5 4.5V17z" fill="#34A853"/>
-            <path d="M13.5 19h15.5v10H13.5z" fill="#4285F4"/>
-            <path d="M13.5 19h15.5v3H13.5z" fill="#1967D2" opacity=".4"/>
-            <path d="M34.5 31L29 26.5v-5l5.5-4.5V31z" fill="#FBBC04" opacity=".85"/>
-          </svg>
-          <span class="meet-label">Google Meet</span>
-        </div>
-        <div class="meet-sep"></div>
-        <div class="meet-clinic">みやもと矯正歯科医院</div>
-      </div>
-
-      <p class="meet-desc">
-        ご予約後、医院からお送りするURLをクリックするだけで参加できます。<br>
-        Googleアカウントの登録は不要です。
-      </p>
-
-      <button class="cta-btn" onclick="openMeetModal()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.261a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
-        </svg>
-        Google Meet で参加する
-      </button>
-
-      <span class="cta-note">※ 事前予約が必要です。予約なしでの参加はできません。</span>
-    </div>
-  </div>
-
   <!-- BOOKING -->
   <div class="booking-section">
     <h3>— WEBコンサルテーション 予約フォーム —</h3>
@@ -916,6 +893,13 @@
       <div class="form-group">
         <label>ご希望の日時（第2希望）</label>
         <input type="datetime-local" id="f-date2">
+      </div>
+      <div class="form-group full">
+        <label>ご連絡方法（日程確定などのご連絡）<span class="required">*</span></label>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="f-contact" value="tel"><span>📞 お電話</span></label>
+          <label class="radio-pill"><input type="radio" name="f-contact" value="email"><span>✉️ メール</span></label>
+        </div>
       </div>
       <div class="form-group full">
         <label>患者様の年齢・対象</label>
@@ -1017,42 +1001,9 @@
   <p style="margin-top:12px;font-size:10px;opacity:0.4;">© みやもと矯正歯科医院 All Rights Reserved.</p>
 </footer>
 
-<!-- MODAL -->
-<div class="modal-overlay" id="meetModal" onclick="closeMeetModal(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeMeetModalDirect()">✕</button>
-    <h3>Google Meet で参加する</h3>
-    <p>
-      下のボタンから、医院よりお送りしたURLの Google Meet に参加します。<br><br>
-      <strong>事前予約が必要です。</strong><br>
-      まだご予約がお済みでない方は、予約フォームからお申し込みください。
-    </p>
-    <a href="https://meet.google.com/" target="_blank" class="modal-meet-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.261a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/>
-      </svg>
-      Google Meet を開く
-    </a>
-    <p class="modal-note">※ 実際の参加URLは予約確定後にメールでお送りします</p>
-  </div>
-</div>
-
 <script>
   // FAQ toggle
   function toggleFaq(el) { el.classList.toggle('open'); }
-
-  // Modal
-  function openMeetModal() {
-    document.getElementById('meetModal').classList.add('show');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeMeetModal(e) {
-    if (e.target === document.getElementById('meetModal')) closeMeetModalDirect();
-  }
-  function closeMeetModalDirect() {
-    document.getElementById('meetModal').classList.remove('show');
-    document.body.style.overflow = '';
-  }
 
   // EmailJS 初期化 — Public Key をここに入れる
   emailjs.init('uTb7zZccAwiIjBY22');
@@ -1067,9 +1018,15 @@
     const date2   = document.getElementById('f-date2').value;
     const patient = document.getElementById('f-patient').value;
     const msg     = document.getElementById('f-msg').value.trim();
+    const contactEl = document.querySelector('input[name="f-contact"]:checked');
+    const contact = contactEl ? contactEl.value : '';
 
     if (!name || !kana || !email || !tel || !date1) {
       alert('お名前・ふりがな・メールアドレス・電話番号・第1希望日時は必須項目です。');
+      return;
+    }
+    if (!contact) {
+      alert('ご連絡方法（お電話 / メール）をお選びください。');
       return;
     }
 
@@ -1089,6 +1046,7 @@
       date1:      date1.replace('T', ' '),
       date2:      date2 ? date2.replace('T', ' ') : '未入力',
       patient:    patientMap[patient] || '未選択',
+      contact:    contact === 'tel' ? 'お電話' : 'メール',
       message:    msg || '（記入なし）',
     };
 
